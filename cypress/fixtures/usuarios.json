@@ -1,0 +1,24 @@
+{
+    "trabajador": {
+        "nombre": "Trabajador Test",
+        "email": "ana@worker.com",
+        "password": "password123",
+        "rol": "Trabajador"
+    },
+    "empleador": {
+        "nombre": "Empleador Test",
+        "email": "ana@worker.com",
+        "password": "password123",
+        "rol": "Empleador"
+    },
+    "admin": {
+        "nombre": "Admin Test",
+        "email": "admin@gxnova.com",
+        "password": "123456",
+        "rol": "Administrador"
+    },
+    "credenciales_invalidas": {
+        "email": "noexiste@gxnova.com",
+        "password": "contraseña_incorrecta"
+    }
+}
