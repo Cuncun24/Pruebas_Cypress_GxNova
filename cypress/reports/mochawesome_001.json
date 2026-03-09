@@ -1,0 +1,361 @@
+{
+  "stats": {
+    "suites": 6,
+    "tests": 9,
+    "passes": 8,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-03-09T13:04:03.696Z",
+    "end": "2026-03-09T13:04:48.609Z",
+    "duration": 44913,
+    "testsRegistered": 9,
+    "passPercent": 88.88888888888889,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "3d2042f3-f641-41df-ba87-031f03e06711",
+      "title": "",
+      "fullFile": "cypress\\e2e\\frontend\\auth.cy.js",
+      "file": "cypress\\e2e\\frontend\\auth.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "68091cc9-b440-4222-ac48-11d799b0b372",
+          "title": "🔑 Frontend - Autenticación (/auth)",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [],
+          "suites": [
+            {
+              "uuid": "2a5d05e5-a4ce-433b-8d89-7b8ffaed44c3",
+              "title": "Carga de la página /auth",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "La página /auth carga correctamente",
+                  "fullTitle": "🔑 Frontend - Autenticación (/auth) Carga de la página /auth La página /auth carga correctamente",
+                  "timedOut": null,
+                  "duration": 10167,
+                  "state": "passed",
+                  "speed": "slow",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.visit(\"/auth\");\ncy.url().should(\"include\", \"/auth\");\ncy.get(\"body\").should(\"be.visible\");",
+                  "err": {},
+                  "uuid": "91edba48-68f4-49f7-8626-75e648522314",
+                  "parentUUID": "2a5d05e5-a4ce-433b-8d89-7b8ffaed44c3",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "Existe un campo de correo electrónico",
+                  "fullTitle": "🔑 Frontend - Autenticación (/auth) Carga de la página /auth Existe un campo de correo electrónico",
+                  "timedOut": null,
+                  "duration": 1608,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.visit(\"/auth\");\ncy.get(\"input[type='email'], input[name='correo'], input[name='email'], input[placeholder*='correo'], input[placeholder*='Email']\", {\n  timeout: 8000\n}).should(\"be.visible\");",
+                  "err": {},
+                  "uuid": "e5399f78-bb4b-4752-a158-65f1178d1ee9",
+                  "parentUUID": "2a5d05e5-a4ce-433b-8d89-7b8ffaed44c3",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "Existe un campo de contraseña",
+                  "fullTitle": "🔑 Frontend - Autenticación (/auth) Carga de la página /auth Existe un campo de contraseña",
+                  "timedOut": null,
+                  "duration": 1669,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.visit(\"/auth\");\ncy.get(\"input[type='password'], input[name='contrasena'], input[name='password'], input[placeholder*='contraseña'], input[placeholder*='password']\", {\n  timeout: 8000\n}).should(\"be.visible\");",
+                  "err": {},
+                  "uuid": "7df5c555-765e-4a57-960c-db6ea3342375",
+                  "parentUUID": "2a5d05e5-a4ce-433b-8d89-7b8ffaed44c3",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "Existe un botón de submit/login visible",
+                  "fullTitle": "🔑 Frontend - Autenticación (/auth) Carga de la página /auth Existe un botón de submit/login visible",
+                  "timedOut": null,
+                  "duration": 1405,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.visit(\"/auth\");\ncy.get(\"button[type='submit'], button\", {\n  timeout: 8000\n}).filter(\":contains('Iniciar'), :contains('Login'), :contains('Entrar'), :contains('Ingresar')\").should(\"be.visible\");",
+                  "err": {},
+                  "uuid": "196cc121-7b31-47c9-86b7-1c063b4aae12",
+                  "parentUUID": "2a5d05e5-a4ce-433b-8d89-7b8ffaed44c3",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "91edba48-68f4-49f7-8626-75e648522314",
+                "e5399f78-bb4b-4752-a158-65f1178d1ee9",
+                "7df5c555-765e-4a57-960c-db6ea3342375",
+                "196cc121-7b31-47c9-86b7-1c063b4aae12"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 14849,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "f05b205d-fbf8-4cc3-9fa7-26b1675a412c",
+              "title": "Validación del formulario",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": " No permite enviar el formulario con campos vacíos (HTML5 validation)",
+                  "fullTitle": "🔑 Frontend - Autenticación (/auth) Validación del formulario  No permite enviar el formulario con campos vacíos (HTML5 validation)",
+                  "timedOut": null,
+                  "duration": 8574,
+                  "state": "failed",
+                  "speed": null,
+                  "pass": false,
+                  "fail": true,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.get(\"button[type='submit']\").click({\n  force: true\n});\n// La URL no debe cambiar (no se envió)\ncy.url().should(\"include\", \"/auth\");",
+                  "err": {
+                    "message": "AssertionError: Timed out retrying after 8000ms: Expected to find element: `button[type='submit']`, but never found it.",
+                    "estack": "AssertionError: Timed out retrying after 8000ms: Expected to find element: `button[type='submit']`, but never found it.\n    at Context.eval (webpack://pruebas-cypress-gxnova/./cypress/e2e/frontend/auth.cy.js:61:15)",
+                    "diff": null
+                  },
+                  "uuid": "7677f3d2-6ef7-4607-807e-b72d6378eac7",
+                  "parentUUID": "f05b205d-fbf8-4cc3-9fa7-26b1675a412c",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "Muestra error con correo inválido",
+                  "fullTitle": "🔑 Frontend - Autenticación (/auth) Validación del formulario Muestra error con correo inválido",
+                  "timedOut": null,
+                  "duration": 1655,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.get(\"input[type='email'], input[name='correo'], input[placeholder*='correo']\").first().type(\"no-es-un-email\");\ncy.get(\"button[type='submit']\").click({\n  force: true\n});\ncy.url().should(\"include\", \"/auth\");",
+                  "err": {},
+                  "uuid": "9060afc8-21a2-480b-9061-aa70b50419aa",
+                  "parentUUID": "f05b205d-fbf8-4cc3-9fa7-26b1675a412c",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "9060afc8-21a2-480b-9061-aa70b50419aa"
+              ],
+              "failures": [
+                "7677f3d2-6ef7-4607-807e-b72d6378eac7"
+              ],
+              "pending": [],
+              "skipped": [],
+              "duration": 10229,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "e61c96a0-2021-490b-9602-38bc7270db43",
+              "title": "Login con credenciales incorrectas",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": " Muestra mensaje de error con credenciales incorrectas",
+                  "fullTitle": "🔑 Frontend - Autenticación (/auth) Login con credenciales incorrectas  Muestra mensaje de error con credenciales incorrectas",
+                  "timedOut": null,
+                  "duration": 2214,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.get(\"input[type='email'], input[name='correo'], input[placeholder*='correo'], input[placeholder*='Email']\").first().type(\"noexiste@correo.com\");\ncy.get(\"input[type='password'], input[name='contrasena'], input[placeholder*='contraseña']\").first().type(\"contraseña_incorrecta\");\ncy.get(\"button[type='submit']\").click();\n// Esperar a que aparezca un mensaje de error\ncy.get(\"[class*='error'], [class*='alert'], [class*='notification'], [role='alert'], p[style*='color']\", {\n  timeout: 8000\n}).should(\"exist\");\n// NO debe redirigir fuera de /auth\ncy.url().should(\"include\", \"/auth\");",
+                  "err": {},
+                  "uuid": "b6b2e209-704d-4c9d-951e-50420852fc5c",
+                  "parentUUID": "e61c96a0-2021-490b-9602-38bc7270db43",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "b6b2e209-704d-4c9d-951e-50420852fc5c"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 2214,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "7b5a2ead-ebdb-46e3-8ccf-fb9d937fb820",
+              "title": "Login con credenciales válidas",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "Redirige al home u otra página tras login exitoso",
+                  "fullTitle": "🔑 Frontend - Autenticación (/auth) Login con credenciales válidas Redirige al home u otra página tras login exitoso",
+                  "timedOut": null,
+                  "duration": 4615,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.visit(\"/auth\");\ncy.get(\"input[type='email']\").first().clear().type(\"ana@worker.com\");\ncy.get(\"input[type='password']\").first().clear().type(\"password123\");\ncy.get(\"button[type='submit']\").click();\ncy.url({\n  timeout: 20000\n}).should(\"not.include\", \"/auth\");",
+                  "err": {},
+                  "uuid": "dce55a73-e47f-4140-955a-1cbab1c72770",
+                  "parentUUID": "7b5a2ead-ebdb-46e3-8ccf-fb9d937fb820",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "dce55a73-e47f-4140-955a-1cbab1c72770"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 4615,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "60fa2e97-b730-4306-9ec7-fce21575ab41",
+              "title": "Cambio entre Login y Registro",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": " Existe un botón o enlace para cambiar entre Login y Registro",
+                  "fullTitle": "🔑 Frontend - Autenticación (/auth) Cambio entre Login y Registro  Existe un botón o enlace para cambiar entre Login y Registro",
+                  "timedOut": null,
+                  "duration": 11980,
+                  "state": "passed",
+                  "speed": "slow",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.visit(\"/auth\");\ncy.get(\"button, a\", {\n  timeout: 8000\n}).filter(\":contains('Registrar'), :contains('Crear cuenta'), :contains('Registro'), :contains('Sign up')\").should(\"exist\");",
+                  "err": {},
+                  "uuid": "029fc0c8-9227-43d3-b009-fef279c59de6",
+                  "parentUUID": "60fa2e97-b730-4306-9ec7-fce21575ab41",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "029fc0c8-9227-43d3-b009-fef279c59de6"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 11980,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            }
+          ],
+          "passes": [],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 0,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "stats": {
+    "suites": 5,
+    "tests": 8,
+    "passes": 8,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-03-09T13:07:03.990Z",
+    "end": "2026-03-09T13:07:04.883Z",
+    "duration": 893,
+    "testsRegistered": 8,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "9c5f70d7-5218-406f-8b4a-f14908fe4249",
+      "title": "",
+      "fullFile": "cypress\\e2e\\backend\\trabajos.cy.js",
+      "file": "cypress\\e2e\\backend\\trabajos.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "02543717-5266-4e0b-8b81-de2a51f8bf0c",
+          "title": "💼 Backend - Trabajos",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [],
+          "suites": [
+            {
+              "uuid": "61182b03-33a6-457f-82d9-3bd6c16dce10",
+              "title": "GET /api/trabajos (público)",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": " Retorna lista de trabajos sin autenticación",
+                  "fullTitle": "💼 Backend - Trabajos GET /api/trabajos (público)  Retorna lista de trabajos sin autenticación",
+                  "timedOut": null,
+                  "duration": 118,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/trabajos`\n}).then(response => {\n  expect(response.status).to.eq(200);\n  // La respuesta puede ser un array o un objeto con propiedad de datos\n  const body = response.body;\n  const trabajos = Array.isArray(body) ? body : body.trabajos || body.data || body;\n  expect(trabajos).to.be.an(\"array\");\n  if (trabajos.length > 0) {\n    primerTrabajoId = trabajos[0].id || trabajos[0].id_trabajo;\n    expect(primerTrabajoId).to.exist;\n  }\n});",
+                  "err": {},
+                  "uuid": "a45339ad-9d33-4ad5-a2b8-9e689e6f67c1",
+                  "parentUUID": "61182b03-33a6-457f-82d9-3bd6c16dce10",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "Retorna trabajos con token (con filtros de habilidades)",
+                  "fullTitle": "💼 Backend - Trabajos GET /api/trabajos (público) Retorna trabajos con token (con filtros de habilidades)",
+                  "timedOut": null,
+                  "duration": 62,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"POST\",\n  url: `${API_URL}/api/auth/login`,\n  body: {\n    correo: usuarios.trabajador.email,\n    contrasena: usuarios.trabajador.password\n  },\n  failOnStatusCode: false\n}).then(loginRes => {\n  if (loginRes.status !== 200) return; // Saltar si no hay usuario\n  cy.request({\n    method: \"GET\",\n    url: `${API_URL}/api/trabajos`,\n    headers: {\n      Authorization: `Bearer ${loginRes.body.token}`\n    }\n  }).then(response => {\n    expect(response.status).to.eq(200);\n  });\n});",
+                  "err": {},
+                  "uuid": "6a135b4c-e3c8-4092-a8e7-6101fbced44a",
+                  "parentUUID": "61182b03-33a6-457f-82d9-3bd6c16dce10",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "a45339ad-9d33-4ad5-a2b8-9e689e6f67c1",
+                "6a135b4c-e3c8-4092-a8e7-6101fbced44a"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 180,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "33b4481f-fcae-46ef-86c7-046542b4daef",
+              "title": "GET /api/trabajos/:id",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "Retorna un trabajo existente por ID",
+                  "fullTitle": "💼 Backend - Trabajos GET /api/trabajos/:id Retorna un trabajo existente por ID",
+                  "timedOut": null,
+                  "duration": 125,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "// Primero obtenemos la lista para tomar un ID real\ncy.request(`${API_URL}/api/trabajos`).then(listRes => {\n  const body = listRes.body;\n  const trabajos = Array.isArray(body) ? body : body.trabajos || body.data || [];\n  if (trabajos.length === 0) {\n    cy.log(\"⚠️ No hay trabajos en la BD para probar por ID\");\n    return;\n  }\n  const id = trabajos[0].id || trabajos[0].id_trabajo;\n  cy.request({\n    method: \"GET\",\n    url: `${API_URL}/api/trabajos/${id}`\n  }).then(response => {\n    expect(response.status).to.eq(200);\n    const trabajo = response.body.trabajo || response.body;\n    expect(trabajo).to.have.any.keys(\"id\", \"id_trabajo\", \"titulo\", \"descripcion\");\n  });\n});",
+                  "err": {},
+                  "uuid": "f35d7208-f2d2-4ac6-9c39-6b6e5b542341",
+                  "parentUUID": "33b4481f-fcae-46ef-86c7-046542b4daef",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": " ID de trabajo inexistente → 404",
+                  "fullTitle": "💼 Backend - Trabajos GET /api/trabajos/:id  ID de trabajo inexistente → 404",
+                  "timedOut": null,
+                  "duration": 58,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/trabajos/9999999`,\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.eq(404);\n});",
+                  "err": {},
+                  "uuid": "b91d4cad-105f-4404-bdcb-5ce50afc4932",
+                  "parentUUID": "33b4481f-fcae-46ef-86c7-046542b4daef",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "f35d7208-f2d2-4ac6-9c39-6b6e5b542341",
+                "b91d4cad-105f-4404-bdcb-5ce50afc4932"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 183,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "870e45f8-6d00-4f49-b91f-f6ef4eec928a",
+              "title": "GET /api/trabajos/recomendados (requiere token)",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": " Retorna trabajos recomendados con token de trabajador",
+                  "fullTitle": "💼 Backend - Trabajos GET /api/trabajos/recomendados (requiere token)  Retorna trabajos recomendados con token de trabajador",
+                  "timedOut": null,
+                  "duration": 66,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"POST\",\n  url: `${API_URL}/api/auth/login`,\n  body: {\n    correo: usuarios.trabajador.email,\n    contrasena: usuarios.trabajador.password\n  },\n  failOnStatusCode: false\n}).then(loginRes => {\n  if (loginRes.status !== 200) {\n    cy.log(\"⚠️ No se pudo autenticar al trabajador, saltando prueba\");\n    return;\n  }\n  cy.request({\n    method: \"GET\",\n    url: `${API_URL}/api/trabajos/recomendados`,\n    headers: {\n      Authorization: `Bearer ${loginRes.body.token}`\n    }\n  }).then(response => {\n    expect(response.status).to.eq(200);\n  });\n});",
+                  "err": {},
+                  "uuid": "bfe36904-3fe6-4eb1-b2ca-9f6ffa8fa08e",
+                  "parentUUID": "870e45f8-6d00-4f49-b91f-f6ef4eec928a",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": " Sin token → 401 o 403",
+                  "fullTitle": "💼 Backend - Trabajos GET /api/trabajos/recomendados (requiere token)  Sin token → 401 o 403",
+                  "timedOut": null,
+                  "duration": 66,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/trabajos/recomendados`,\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.be.oneOf([401, 403]);\n});",
+                  "err": {},
+                  "uuid": "19b74306-4488-4d7f-8d28-00276af36f29",
+                  "parentUUID": "870e45f8-6d00-4f49-b91f-f6ef4eec928a",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "bfe36904-3fe6-4eb1-b2ca-9f6ffa8fa08e",
+                "19b74306-4488-4d7f-8d28-00276af36f29"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 132,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "0ee1ea3d-c444-4a22-87f6-9c6b1c8c8769",
+              "title": "POST /api/trabajos (requiere token Empleador)",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": " Sin token → 401 o 403",
+                  "fullTitle": "💼 Backend - Trabajos POST /api/trabajos (requiere token Empleador)  Sin token → 401 o 403",
+                  "timedOut": null,
+                  "duration": 62,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"POST\",\n  url: `${API_URL}/api/trabajos`,\n  body: {\n    titulo: \"Trabajo de prueba\"\n  },\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.be.oneOf([401, 403]);\n});",
+                  "err": {},
+                  "uuid": "a3da767f-8bd9-44ae-a0cd-10752689804e",
+                  "parentUUID": "0ee1ea3d-c444-4a22-87f6-9c6b1c8c8769",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": " Con token de Trabajador (rol incorrecto) → 401 o 403",
+                  "fullTitle": "💼 Backend - Trabajos POST /api/trabajos (requiere token Empleador)  Con token de Trabajador (rol incorrecto) → 401 o 403",
+                  "timedOut": null,
+                  "duration": 50,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"POST\",\n  url: `${API_URL}/api/auth/login`,\n  body: {\n    correo: usuarios.trabajador.email,\n    contrasena: usuarios.trabajador.password\n  },\n  failOnStatusCode: false\n}).then(loginRes => {\n  if (loginRes.status !== 200) return;\n  cy.request({\n    method: \"POST\",\n    url: `${API_URL}/api/trabajos`,\n    headers: {\n      Authorization: `Bearer ${loginRes.body.token}`\n    },\n    body: {\n      titulo: \"Trabajo de prueba sin permiso\"\n    },\n    failOnStatusCode: false\n  }).then(response => {\n    expect(response.status).to.be.oneOf([401, 403]);\n  });\n});",
+                  "err": {},
+                  "uuid": "74fa4ec1-0c87-4aab-9c03-b33455838750",
+                  "parentUUID": "0ee1ea3d-c444-4a22-87f6-9c6b1c8c8769",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "a3da767f-8bd9-44ae-a0cd-10752689804e",
+                "74fa4ec1-0c87-4aab-9c03-b33455838750"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 112,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            }
+          ],
+          "passes": [],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 0,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

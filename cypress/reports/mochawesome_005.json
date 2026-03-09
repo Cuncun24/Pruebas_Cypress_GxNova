@@ -1,0 +1,298 @@
+{
+  "stats": {
+    "suites": 5,
+    "tests": 7,
+    "passes": 7,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-03-09T13:06:07.724Z",
+    "end": "2026-03-09T13:06:27.131Z",
+    "duration": 19407,
+    "testsRegistered": 7,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "6ff78fb0-0855-4e98-9cec-ffdf400b31dc",
+      "title": "",
+      "fullFile": "cypress\\e2e\\frontend\\servicios.cy.js",
+      "file": "cypress\\e2e\\frontend\\servicios.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "b1f0633d-4922-42a3-8aab-8cd52431fd3a",
+          "title": "🔍 Frontend - Servicios / Trabajos (/servicios)",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [],
+          "suites": [
+            {
+              "uuid": "c8457b6d-e97d-473f-a79f-5be7c4827f13",
+              "title": "Carga de /servicios",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": " La página /servicios carga correctamente",
+                  "fullTitle": "🔍 Frontend - Servicios / Trabajos (/servicios) Carga de /servicios  La página /servicios carga correctamente",
+                  "timedOut": null,
+                  "duration": 4666,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.url().should(\"include\", \"/servicios\");\ncy.get(\"body\").should(\"be.visible\");",
+                  "err": {},
+                  "uuid": "4bd1a2f9-a491-4bb6-bc49-7d1e3b5688f6",
+                  "parentUUID": "c8457b6d-e97d-473f-a79f-5be7c4827f13",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": " Existe un encabezado o navbar visible",
+                  "fullTitle": "🔍 Frontend - Servicios / Trabajos (/servicios) Carga de /servicios  Existe un encabezado o navbar visible",
+                  "timedOut": null,
+                  "duration": 1816,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.get(\"header, nav, [class*='navbar'], [class*='header']\", {\n  timeout: 8000\n}).should(\"exist\");",
+                  "err": {},
+                  "uuid": "482db5de-3985-4267-8dcc-2ebd1675a500",
+                  "parentUUID": "c8457b6d-e97d-473f-a79f-5be7c4827f13",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "4bd1a2f9-a491-4bb6-bc49-7d1e3b5688f6",
+                "482db5de-3985-4267-8dcc-2ebd1675a500"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 6482,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "92395bda-82b3-441a-8c0f-633b59a8cdcf",
+              "title": "Listado de trabajos",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "Se muestra al menos 1 tarjeta de trabajo (si hay trabajos en BD)",
+                  "fullTitle": "🔍 Frontend - Servicios / Trabajos (/servicios) Listado de trabajos Se muestra al menos 1 tarjeta de trabajo (si hay trabajos en BD)",
+                  "timedOut": null,
+                  "duration": 2919,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "// Esperar a que carguen los trabajos\ncy.wait(2000);\ncy.get(\"body\").then($body => {\n  // Prueba flexible: si hay trabajos, deben aparecer en la UI\n  const haCards = $body.find(\"[class*='card'], [class*='trabajo'], [class*='job'], article, li\").length;\n  const haLoading = $body.find(\"[class*='loading'], [class*='spinner'], [class*='cargando']\").length;\n  cy.log(`Cards encontradas: ${haCards}, Loading elements: ${haLoading}`);\n  // Si no hay loading, debe haber contenido o mensaje de \"no hay trabajos\"\n  if (!haLoading) {\n    const hasContent = haCards > 0;\n    const hasEmptyMessage = $body.text().match(/no hay|sin trabajos|vacío|empty/i);\n    expect(hasContent || hasEmptyMessage).to.be.true;\n  }\n});",
+                  "err": {},
+                  "uuid": "97ff7fef-528c-4e0f-94d9-ac4c58b3b3e6",
+                  "parentUUID": "92395bda-82b3-441a-8c0f-633b59a8cdcf",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "La página muestra un spinner o indicador mientras carga",
+                  "fullTitle": "🔍 Frontend - Servicios / Trabajos (/servicios) Listado de trabajos La página muestra un spinner o indicador mientras carga",
+                  "timedOut": null,
+                  "duration": 1789,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "// Inmediatamente después de visitar, puede haber un spinner\ncy.get(\"body\").should(\"be.visible\");\n// Simplemente verificamos que la página responde\ncy.url().should(\"include\", \"/servicios\");",
+                  "err": {},
+                  "uuid": "befce5a4-1d94-4d50-a075-8073ecc36a54",
+                  "parentUUID": "92395bda-82b3-441a-8c0f-633b59a8cdcf",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "97ff7fef-528c-4e0f-94d9-ac4c58b3b3e6",
+                "befce5a4-1d94-4d50-a075-8073ecc36a54"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 4708,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "d8db54f4-de2e-4c6d-b709-d6cc2146ed2c",
+              "title": "Búsqueda y filtros",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": " Existe un campo de búsqueda si hay filtros disponibles",
+                  "fullTitle": "🔍 Frontend - Servicios / Trabajos (/servicios) Búsqueda y filtros  Existe un campo de búsqueda si hay filtros disponibles",
+                  "timedOut": null,
+                  "duration": 1687,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.get(\"body\").then($body => {\n  const hasSearch = $body.find(\"input[type='search'], input[type='text'], input[placeholder*='busca'], input[placeholder*='Busca'], input[placeholder*='filtrar']\").length;\n  cy.log(`Campos de búsqueda encontrados: ${hasSearch}`);\n  // No falla si no hay búsqueda, solo lo documenta\n});",
+                  "err": {},
+                  "uuid": "33a8868e-7b10-4794-aaae-c560e71cee6b",
+                  "parentUUID": "d8db54f4-de2e-4c6d-b709-d6cc2146ed2c",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": " Si hay campo de búsqueda, acepta texto y filtra",
+                  "fullTitle": "🔍 Frontend - Servicios / Trabajos (/servicios) Búsqueda y filtros  Si hay campo de búsqueda, acepta texto y filtra",
+                  "timedOut": null,
+                  "duration": 1262,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.get(\"body\").then($body => {\n  const $searchInput = $body.find(\"input[type='search'], input[type='text'][placeholder*='busca'], input[placeholder*='Busca']\");\n  if ($searchInput.length > 0) {\n    cy.wrap($searchInput.first()).type(\"diseño\");\n    cy.wait(1000);\n    cy.url().should(\"include\", \"/servicios\");\n  } else {\n    cy.log(\"⚠️ No se encontró campo de búsqueda en esta versión\");\n  }\n});",
+                  "err": {},
+                  "uuid": "1b57afa1-6e36-4202-8951-c6e4f9792673",
+                  "parentUUID": "d8db54f4-de2e-4c6d-b709-d6cc2146ed2c",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "33a8868e-7b10-4794-aaae-c560e71cee6b",
+                "1b57afa1-6e36-4202-8951-c6e4f9792673"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 2949,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "9a5441d7-e016-4039-af8f-c8884bdcab44",
+              "title": "Navegación a detalles de trabajo",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": " Click en una tarjeta de trabajo navega a /detalles/:id",
+                  "fullTitle": "🔍 Frontend - Servicios / Trabajos (/servicios) Navegación a detalles de trabajo  Click en una tarjeta de trabajo navega a /detalles/:id",
+                  "timedOut": null,
+                  "duration": 4014,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.wait(2000);\ncy.get(\"body\").then($body => {\n  // Buscar enlace a detalles\n  const $links = $body.find(\"a[href*='/detalles/']\");\n  if ($links.length > 0) {\n    cy.wrap($links.first()).click({\n      force: true\n    });\n    cy.url({\n      timeout: 8000\n    }).should(\"include\", \"/detalles/\");\n  } else {\n    // Intentar con click en card si no hay enlace directo\n    const $cards = $body.find(\"[class*='card'], [class*='trabajo'], article\");\n    if ($cards.length > 0) {\n      cy.wrap($cards.first()).click({\n        force: true\n      });\n      cy.wait(1500);\n      cy.log(\"Click realizado en tarjeta de trabajo\");\n    } else {\n      cy.log(\"⚠️ No hay tarjetas de trabajo disponibles para navegar\");\n    }\n  }\n});",
+                  "err": {},
+                  "uuid": "6d3e3ea5-5b86-48fd-9f1b-70466cfa9162",
+                  "parentUUID": "9a5441d7-e016-4039-af8f-c8884bdcab44",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "6d3e3ea5-5b86-48fd-9f1b-70466cfa9162"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 4014,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            }
+          ],
+          "passes": [],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 0,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

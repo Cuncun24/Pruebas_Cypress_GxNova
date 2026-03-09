@@ -1,0 +1,264 @@
+{
+  "stats": {
+    "suites": 4,
+    "tests": 6,
+    "passes": 5,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-03-09T13:05:18.927Z",
+    "end": "2026-03-09T13:05:43.522Z",
+    "duration": 24595,
+    "testsRegistered": 6,
+    "passPercent": 83.33333333333334,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "bb47d04f-17c9-4d33-9ede-b49e05c01c4d",
+      "title": "",
+      "fullFile": "cypress\\e2e\\frontend\\perfil.cy.js",
+      "file": "cypress\\e2e\\frontend\\perfil.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "bbc5a4e5-a2a1-41d6-a941-a9f2c7332ecb",
+          "title": "Frontend - Perfil de Usuario (/perfil)",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [],
+          "suites": [
+            {
+              "uuid": "22ce34a8-94c6-4435-8df4-4376b4912387",
+              "title": "Protección de ruta /perfil (sin autenticación)",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "Sin login, /perfil redirige a /auth o muestra mensaje de acceso",
+                  "fullTitle": "Frontend - Perfil de Usuario (/perfil) Protección de ruta /perfil (sin autenticación) Sin login, /perfil redirige a /auth o muestra mensaje de acceso",
+                  "timedOut": null,
+                  "duration": 2507,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.clearLocalStorage();\ncy.clearCookies();\ncy.visit(\"/perfil\");\n// Debe redirigir a /auth o mostrar mensaje de que debe iniciar sesión\ncy.url({\n  timeout: 8000\n}).then(url => {\n  if (url.includes(\"/auth\") || url.includes(\"/login\")) {\n    // Redirección correcta\n    expect(url).to.include.any.string(\"/auth\", \"/login\");\n    cy.log(\" Redirigió a la página de autenticación\");\n  } else if (url.includes(\"/perfil\")) {\n    // Si se quedó en /perfil, debe mostrar algún mensaje de acceso restringido\n    cy.get(\"body\").then($body => {\n      const hasAuthMessage = $body.text().match(/iniciar sesión|acceso|login|autenticación|no autorizado/i);\n      cy.log(`Mensaje de auth encontrado: ${!!hasAuthMessage}`);\n    });\n  }\n});",
+                  "err": {},
+                  "uuid": "b6dc29bb-4abb-41e8-8eb5-2649a5017268",
+                  "parentUUID": "22ce34a8-94c6-4435-8df4-4376b4912387",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "b6dc29bb-4abb-41e8-8eb5-2649a5017268"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 2507,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "4d89f7f9-2c07-4a01-aa8a-ecde3c53c164",
+              "title": "Ver perfil con autenticación",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": " Después del login, /perfil carga sin redirigir",
+                  "fullTitle": "Frontend - Perfil de Usuario (/perfil) Ver perfil con autenticación  Después del login, /perfil carga sin redirigir",
+                  "timedOut": null,
+                  "duration": 10060,
+                  "state": "failed",
+                  "speed": null,
+                  "pass": false,
+                  "fail": true,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.visit(\"/perfil\");\ncy.url({\n  timeout: 8000\n}).should(\"include\", \"/perfil\");\ncy.get(\"body\").should(\"be.visible\");",
+                  "err": {
+                    "message": "AssertionError: Timed out retrying after 8000ms: expected 'http://localhost:5173/auth' to include '/perfil'",
+                    "estack": "AssertionError: Timed out retrying after 8000ms: expected 'http://localhost:5173/auth' to include '/perfil'\n    at Context.eval (webpack://pruebas-cypress-gxnova/./cypress/e2e/frontend/perfil.cy.js:58:38)",
+                    "diff": null
+                  },
+                  "uuid": "edc9b5df-529b-4e7b-a3ab-3d0ac3d084a8",
+                  "parentUUID": "4d89f7f9-2c07-4a01-aa8a-ecde3c53c164",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "El perfil muestra información del usuario (nombre o correo)",
+                  "fullTitle": "Frontend - Perfil de Usuario (/perfil) Ver perfil con autenticación El perfil muestra información del usuario (nombre o correo)",
+                  "timedOut": null,
+                  "duration": 3740,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.visit(\"/perfil\");\ncy.wait(2000); // Esperar a que cargue la data del perfil\ncy.get(\"body\").then($body => {\n  const email = Cypress.env(\"trabajador_email\");\n  const bodyText = $body.text().toLowerCase();\n  // El perfil debe contener el correo del usuario o algún dato identificable\n  const hasEmail = bodyText.includes(email.toLowerCase());\n  const hasProfileContent = $body.find(\"[class*='perfil'], [class*='profile'], [class*='usuario'], [class*='user']\").length > 0;\n  const hasHeading = $body.find(\"h1, h2, h3\").length > 0;\n  cy.log(`Email visible: ${hasEmail}`);\n  cy.log(`Contenido de perfil: ${hasProfileContent}`);\n  cy.log(`Headings: ${hasHeading}`);\n  expect(hasEmail || hasProfileContent || hasHeading).to.be.true;\n});",
+                  "err": {},
+                  "uuid": "b1fd8092-c2fd-4809-9111-b52335d77304",
+                  "parentUUID": "4d89f7f9-2c07-4a01-aa8a-ecde3c53c164",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "El perfil muestra avatar o imagen de perfil",
+                  "fullTitle": "Frontend - Perfil de Usuario (/perfil) Ver perfil con autenticación El perfil muestra avatar o imagen de perfil",
+                  "timedOut": null,
+                  "duration": 2802,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.visit(\"/perfil\");\ncy.wait(1500);\ncy.get(\"body\").then($body => {\n  const hasAvatar = $body.find(\"img[alt*='perfil'], img[alt*='avatar'], img[alt*='profile'], img[class*='avatar'], img[class*='perfil']\").length;\n  cy.log(`Avatar/imagen de perfil encontrado: ${hasAvatar}`);\n  // No falla si no hay imagen, solo documenta\n});",
+                  "err": {},
+                  "uuid": "7fce7a2f-0bee-4a84-96e8-6fda9a273f00",
+                  "parentUUID": "4d89f7f9-2c07-4a01-aa8a-ecde3c53c164",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "Existe un botón para editar el perfil",
+                  "fullTitle": "Frontend - Perfil de Usuario (/perfil) Ver perfil con autenticación Existe un botón para editar el perfil",
+                  "timedOut": null,
+                  "duration": 2757,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.visit(\"/perfil\");\ncy.wait(1500);\ncy.get(\"body\").then($body => {\n  const $editBtn = $body.find(\"button, a\").filter(\":contains('Editar'), :contains('Actualizar'), :contains('Modificar'), :contains('Edit')\");\n  cy.log(`Botón de edición encontrado: ${$editBtn.length > 0}`);\n});",
+                  "err": {},
+                  "uuid": "2e1d50b1-5263-4695-add9-d72bb5af3742",
+                  "parentUUID": "4d89f7f9-2c07-4a01-aa8a-ecde3c53c164",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "b1fd8092-c2fd-4809-9111-b52335d77304",
+                "7fce7a2f-0bee-4a84-96e8-6fda9a273f00",
+                "2e1d50b1-5263-4695-add9-d72bb5af3742"
+              ],
+              "failures": [
+                "edc9b5df-529b-4e7b-a3ab-3d0ac3d084a8"
+              ],
+              "pending": [],
+              "skipped": [],
+              "duration": 19359,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "ef551176-8b3a-41bb-b805-67e822bedd05",
+              "title": "Cerrar sesión desde el perfil",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "Existe botón de cerrar sesión en el perfil o navbar",
+                  "fullTitle": "Frontend - Perfil de Usuario (/perfil) Cerrar sesión desde el perfil Existe botón de cerrar sesión en el perfil o navbar",
+                  "timedOut": null,
+                  "duration": 2128,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.visit(\"/perfil\");\ncy.wait(1000);\ncy.get(\"body\").then($body => {\n  const $logoutBtn = $body.find(\"button, a\").filter(\":contains('Cerrar'), :contains('Salir'), :contains('Logout'), :contains('Sign out')\");\n  cy.log(`Botón de logout encontrado: ${$logoutBtn.length > 0}`);\n});",
+                  "err": {},
+                  "uuid": "94f288d5-7259-4f96-8a6a-08bd6c9a4154",
+                  "parentUUID": "ef551176-8b3a-41bb-b805-67e822bedd05",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "94f288d5-7259-4f96-8a6a-08bd6c9a4154"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 2128,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            }
+          ],
+          "passes": [],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 0,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "stats": {
+    "suites": 5,
+    "tests": 7,
+    "passes": 7,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-03-09T13:06:49.987Z",
+    "end": "2026-03-09T13:06:50.804Z",
+    "duration": 817,
+    "testsRegistered": 7,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "1161592e-04aa-4f5b-8f66-43472b2ef1a6",
+      "title": "",
+      "fullFile": "cypress\\e2e\\backend\\calificaciones.cy.js",
+      "file": "cypress\\e2e\\backend\\calificaciones.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "a3136520-1e6e-43cd-ae18-bd7fbb61aab8",
+          "title": " Backend - Calificaciones",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [],
+          "suites": [
+            {
+              "uuid": "73da63a8-bc93-4159-ac55-abc267ac5e46",
+              "title": "GET /api/calificaciones/usuario/:id",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "Retorna calificaciones de un usuario existente (público)",
+                  "fullTitle": " Backend - Calificaciones GET /api/calificaciones/usuario/:id Retorna calificaciones de un usuario existente (público)",
+                  "timedOut": null,
+                  "duration": 142,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "if (!usuarioId) {\n  cy.log(\"⚠️ usuarioId no disponible, saltando prueba\");\n  return;\n}\ncy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/calificaciones/usuario/${usuarioId}`,\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.eq(200);\n  const data = response.body;\n  const calificaciones = Array.isArray(data) ? data : data.calificaciones || data.data || [];\n  expect(calificaciones).to.be.an(\"array\");\n});",
+                  "err": {},
+                  "uuid": "5c6ee126-f9cb-41f1-9402-ae9ebace099b",
+                  "parentUUID": "73da63a8-bc93-4159-ac55-abc267ac5e46",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "ID de usuario inexistente → 404 o array vacío",
+                  "fullTitle": " Backend - Calificaciones GET /api/calificaciones/usuario/:id ID de usuario inexistente → 404 o array vacío",
+                  "timedOut": null,
+                  "duration": 211,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/calificaciones/usuario/9999999`,\n  failOnStatusCode: false\n}).then(response => {\n  // Puede retornar 404 o 200 con array vacío, ambos son válidos\n  expect(response.status).to.be.oneOf([200, 404]);\n  if (response.status === 200) {\n    const data = response.body;\n    const calificaciones = Array.isArray(data) ? data : data.calificaciones || [];\n    expect(calificaciones).to.have.length(0);\n  }\n});",
+                  "err": {},
+                  "uuid": "47118432-2a01-426e-ac4f-bf2d84a14205",
+                  "parentUUID": "73da63a8-bc93-4159-ac55-abc267ac5e46",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "5c6ee126-f9cb-41f1-9402-ae9ebace099b",
+                "47118432-2a01-426e-ac4f-bf2d84a14205"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 353,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "0c7a51f2-5956-4553-859f-ddccd07e0853",
+              "title": "GET /api/calificaciones/usuario/:id/promedio",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": " Retorna el promedio de calificaciones de un usuario",
+                  "fullTitle": " Backend - Calificaciones GET /api/calificaciones/usuario/:id/promedio  Retorna el promedio de calificaciones de un usuario",
+                  "timedOut": null,
+                  "duration": 32,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "if (!usuarioId) {\n  cy.log(\"⚠️ usuarioId no disponible, saltando prueba\");\n  return;\n}\ncy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/calificaciones/usuario/${usuarioId}/promedio`,\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.be.oneOf([200, 404]);\n  if (response.status === 200) {\n    var _ref, _body$promedio;\n    const body = response.body;\n    // El promedio puede estar en diferentes propiedades\n    const promedio = (_ref = (_body$promedio = body.promedio) !== null && _body$promedio !== void 0 ? _body$promedio : body.average) !== null && _ref !== void 0 ? _ref : body.calificacion_promedio;\n    if (promedio !== undefined && promedio !== null) {\n      expect(Number(promedio)).to.be.a(\"number\");\n    }\n  }\n});",
+                  "err": {},
+                  "uuid": "f84122b4-7f58-4e78-92fc-ef8f5eb98dba",
+                  "parentUUID": "0c7a51f2-5956-4553-859f-ddccd07e0853",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "f84122b4-7f58-4e78-92fc-ef8f5eb98dba"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 32,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "dc9fea6d-2f6e-47e0-94a7-15d10be4307d",
+              "title": "GET /api/calificaciones/verificar (requiere token)",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "Usuario autenticado puede verificar si ya calificó",
+                  "fullTitle": " Backend - Calificaciones GET /api/calificaciones/verificar (requiere token) Usuario autenticado puede verificar si ya calificó",
+                  "timedOut": null,
+                  "duration": 29,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "if (!tokenTrabajador) {\n  cy.log(\"⚠️ Sin token, saltando prueba\");\n  return;\n}\ncy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/calificaciones/verificar`,\n  headers: {\n    Authorization: `Bearer ${tokenTrabajador}`\n  },\n  qs: {\n    id_trabajo: 1\n  },\n  // query param de ejemplo\n  failOnStatusCode: false\n}).then(response => {\n  // 200 con resultado, o 400 si faltan params, ambos son válidos\n  expect(response.status).to.be.oneOf([200, 400, 404]);\n});",
+                  "err": {},
+                  "uuid": "e153452f-c7a9-4f15-b455-a02519c8316b",
+                  "parentUUID": "dc9fea6d-2f6e-47e0-94a7-15d10be4307d",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": " Sin token → 401 o 403",
+                  "fullTitle": " Backend - Calificaciones GET /api/calificaciones/verificar (requiere token)  Sin token → 401 o 403",
+                  "timedOut": null,
+                  "duration": 47,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/calificaciones/verificar`,\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.be.oneOf([401, 403]);\n});",
+                  "err": {},
+                  "uuid": "218d72aa-5aeb-4a79-b794-e9039cc4048c",
+                  "parentUUID": "dc9fea6d-2f6e-47e0-94a7-15d10be4307d",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "e153452f-c7a9-4f15-b455-a02519c8316b",
+                "218d72aa-5aeb-4a79-b794-e9039cc4048c"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 76,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "aded62cf-e59a-4270-b336-83d9c71d0107",
+              "title": "POST /api/calificaciones",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "Sin token → no puede crear calificación",
+                  "fullTitle": " Backend - Calificaciones POST /api/calificaciones Sin token → no puede crear calificación",
+                  "timedOut": null,
+                  "duration": 50,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"POST\",\n  url: `${API_URL}/api/calificaciones`,\n  body: {\n    puntuacion: 5,\n    id_trabajo: 1\n  },\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.be.oneOf([401, 403]);\n});",
+                  "err": {},
+                  "uuid": "14fd4df8-fc53-470c-bd58-bb27166eeb13",
+                  "parentUUID": "aded62cf-e59a-4270-b336-83d9c71d0107",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "Con token pero sin datos válidos → 400 o 422",
+                  "fullTitle": " Backend - Calificaciones POST /api/calificaciones Con token pero sin datos válidos → 400 o 422",
+                  "timedOut": null,
+                  "duration": 28,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "if (!tokenTrabajador) return;\ncy.request({\n  method: \"POST\",\n  url: `${API_URL}/api/calificaciones`,\n  headers: {\n    Authorization: `Bearer ${tokenTrabajador}`\n  },\n  body: {},\n  // Cuerpo vacío\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.be.oneOf([400, 422, 404]);\n});",
+                  "err": {},
+                  "uuid": "63e13230-afb8-4b0a-80d9-7769fb6f4910",
+                  "parentUUID": "aded62cf-e59a-4270-b336-83d9c71d0107",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "14fd4df8-fc53-470c-bd58-bb27166eeb13",
+                "63e13230-afb8-4b0a-80d9-7769fb6f4910"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 78,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            }
+          ],
+          "passes": [],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 0,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

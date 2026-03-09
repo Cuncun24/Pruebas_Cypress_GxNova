@@ -1,0 +1,278 @@
+{
+  "stats": {
+    "suites": 4,
+    "tests": 7,
+    "passes": 7,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-03-09T13:07:07.706Z",
+    "end": "2026-03-09T13:07:08.260Z",
+    "duration": 554,
+    "testsRegistered": 7,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "94ce6a3e-4ce0-436b-9f94-acd1502d7172",
+      "title": "",
+      "fullFile": "cypress\\e2e\\backend\\usuarios.cy.js",
+      "file": "cypress\\e2e\\backend\\usuarios.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "30621264-72aa-487b-be25-ee14b4c0f74e",
+          "title": "👤 Backend - Usuarios",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [],
+          "suites": [
+            {
+              "uuid": "716d6a33-687c-4662-8d3d-aab7b2746dc0",
+              "title": "GET /api/usuarios/perfil",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "Retorna el perfil del usuario autenticado",
+                  "fullTitle": "👤 Backend - Usuarios GET /api/usuarios/perfil Retorna el perfil del usuario autenticado",
+                  "timedOut": null,
+                  "duration": 95,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "if (!tokenTrabajador) {\n  cy.log(\"⚠️ Sin token, saltando prueba\");\n  return;\n}\ncy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/usuarios/perfil`,\n  headers: {\n    Authorization: `Bearer ${tokenTrabajador}`\n  }\n}).then(response => {\n  expect(response.status).to.eq(200);\n  const usuario = response.body.usuario || response.body;\n  expect(usuario).to.have.any.keys(\"id\", \"id_usuario\", \"nombre\", \"correo\");\n  expect(usuario.correo).to.eq(usuarios.trabajador.email);\n});",
+                  "err": {},
+                  "uuid": "2e5390bd-9a6d-4986-9032-20c1198af02f",
+                  "parentUUID": "716d6a33-687c-4662-8d3d-aab7b2746dc0",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "❌ Sin token → 401 o 403",
+                  "fullTitle": "👤 Backend - Usuarios GET /api/usuarios/perfil ❌ Sin token → 401 o 403",
+                  "timedOut": null,
+                  "duration": 53,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/usuarios/perfil`,\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.be.oneOf([401, 403]);\n});",
+                  "err": {},
+                  "uuid": "548a5971-fdc3-4add-b0a0-26befb7dbf2b",
+                  "parentUUID": "716d6a33-687c-4662-8d3d-aab7b2746dc0",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": " Token inválido → 401 o 403",
+                  "fullTitle": "👤 Backend - Usuarios GET /api/usuarios/perfil  Token inválido → 401 o 403",
+                  "timedOut": null,
+                  "duration": 46,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/usuarios/perfil`,\n  headers: {\n    Authorization: \"Bearer token_invalido_xyz\"\n  },\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.be.oneOf([401, 403]);\n});",
+                  "err": {},
+                  "uuid": "9a42ed91-5f3c-4719-ba21-b20ab6fbdffa",
+                  "parentUUID": "716d6a33-687c-4662-8d3d-aab7b2746dc0",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "2e5390bd-9a6d-4986-9032-20c1198af02f",
+                "548a5971-fdc3-4add-b0a0-26befb7dbf2b",
+                "9a42ed91-5f3c-4719-ba21-b20ab6fbdffa"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 194,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "d971f8bf-5ba7-4452-aa38-9b0ef36ca1c6",
+              "title": "GET /api/usuarios/:id/perfil-publico",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": " Retorna el perfil público de un usuario existente",
+                  "fullTitle": "👤 Backend - Usuarios GET /api/usuarios/:id/perfil-publico  Retorna el perfil público de un usuario existente",
+                  "timedOut": null,
+                  "duration": 22,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "if (!usuarioId) {\n  cy.log(\"⚠️ usuarioId no disponible, saltando prueba\");\n  return;\n}\ncy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/usuarios/${usuarioId}/perfil-publico`,\n  failOnStatusCode: false\n}).then(response => {\n  // 200 si es trabajador, 403 o similar si no tiene perfil público\n  expect(response.status).to.be.oneOf([200, 403, 404]);\n  if (response.status === 200) {\n    expect(response.body).to.be.an(\"object\");\n  }\n});",
+                  "err": {},
+                  "uuid": "4e9d2dd0-52c5-4349-958e-afeeb3aba943",
+                  "parentUUID": "d971f8bf-5ba7-4452-aa38-9b0ef36ca1c6",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": " ID inexistente → 404",
+                  "fullTitle": "👤 Backend - Usuarios GET /api/usuarios/:id/perfil-publico  ID inexistente → 404",
+                  "timedOut": null,
+                  "duration": 45,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/usuarios/9999999/perfil-publico`,\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.eq(404);\n});",
+                  "err": {},
+                  "uuid": "b3009dde-205a-4ba9-be1e-3ec16055be93",
+                  "parentUUID": "d971f8bf-5ba7-4452-aa38-9b0ef36ca1c6",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "4e9d2dd0-52c5-4349-958e-afeeb3aba943",
+                "b3009dde-205a-4ba9-be1e-3ec16055be93"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 67,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "5ae0e7ed-55d6-433d-beaf-29fd7b34b00a",
+              "title": "GET /api/usuarios/usuarios (solo Admin)",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": " Admin puede obtener la lista de usuarios",
+                  "fullTitle": "👤 Backend - Usuarios GET /api/usuarios/usuarios (solo Admin)  Admin puede obtener la lista de usuarios",
+                  "timedOut": null,
+                  "duration": 25,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "if (!tokenAdmin) {\n  cy.log(\"⚠️ Sin token de admin, saltando prueba\");\n  return;\n}\ncy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/usuarios/usuarios`,\n  headers: {\n    Authorization: `Bearer ${tokenAdmin}`\n  },\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.be.oneOf([200, 404]); // 404 si rol no tiene permiso\n  if (response.status === 200) {\n    expect(response.body).to.be.an(\"array\");\n  }\n});",
+                  "err": {},
+                  "uuid": "cc1095d5-39a1-4bf6-a11f-ec46c5b2e804",
+                  "parentUUID": "5ae0e7ed-55d6-433d-beaf-29fd7b34b00a",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": " Trabajador NO puede obtener la lista de usuarios → 403",
+                  "fullTitle": "👤 Backend - Usuarios GET /api/usuarios/usuarios (solo Admin)  Trabajador NO puede obtener la lista de usuarios → 403",
+                  "timedOut": null,
+                  "duration": 32,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "if (!tokenTrabajador) {\n  cy.log(\"⚠️ Sin token de trabajador, saltando prueba\");\n  return;\n}\ncy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/usuarios/usuarios`,\n  headers: {\n    Authorization: `Bearer ${tokenTrabajador}`\n  },\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.be.oneOf([401, 403]);\n});",
+                  "err": {},
+                  "uuid": "59244199-224e-4c7b-96f1-ea18beca9592",
+                  "parentUUID": "5ae0e7ed-55d6-433d-beaf-29fd7b34b00a",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "cc1095d5-39a1-4bf6-a11f-ec46c5b2e804",
+                "59244199-224e-4c7b-96f1-ea18beca9592"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 57,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            }
+          ],
+          "passes": [],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 0,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

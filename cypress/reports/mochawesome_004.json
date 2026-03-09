@@ -1,0 +1,360 @@
+{
+  "stats": {
+    "suites": 2,
+    "tests": 1,
+    "passes": 0,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-03-09T13:05:48.452Z",
+    "end": "2026-03-09T13:06:02.622Z",
+    "duration": 14170,
+    "testsRegistered": 10,
+    "passPercent": 0,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 9,
+    "hasSkipped": true
+  },
+  "results": [
+    {
+      "uuid": "0f9cefd6-dcbf-42c4-ab73-623b4f9a6f90",
+      "title": "",
+      "fullFile": "cypress\\e2e\\frontend\\publicar_trabajo.cy.js",
+      "file": "cypress\\e2e\\frontend\\publicar_trabajo.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "596b906a-27ef-4985-b61b-98507bf713b7",
+          "title": "Frontend E2E - Publicar un Trabajo (/crear-trabajo)",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [],
+          "suites": [
+            {
+              "uuid": "cbbec40a-42d3-4789-9b65-57fb28266291",
+              "title": "Carga de /crear-trabajo",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "La página carga correctamente con el formulario visible",
+                  "fullTitle": "Frontend E2E - Publicar un Trabajo (/crear-trabajo) Carga de /crear-trabajo La página carga correctamente con el formulario visible",
+                  "timedOut": null,
+                  "duration": 14056,
+                  "state": "failed",
+                  "speed": null,
+                  "pass": false,
+                  "fail": true,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.get(\"h1\").should(\"contain.text\", \"Publicar Nuevo Trabajo\");\ncy.get(\"form\").should(\"be.visible\");",
+                  "err": {
+                    "message": "AssertionError: Timed out retrying after 10000ms: expected 'http://localhost:5173/auth' to include '/crear-trabajo'\n\nBecause this error occurred during a `before each` hook we are skipping the remaining tests in the current suite: `Frontend E2E - Publicar un ...`",
+                    "estack": "AssertionError: Timed out retrying after 10000ms: expected 'http://localhost:5173/auth' to include '/crear-trabajo'\n\nBecause this error occurred during a `before each` hook we are skipping the remaining tests in the current suite: `Frontend E2E - Publicar un ...`\n    at Context.eval (webpack://pruebas-cypress-gxnova/./cypress/e2e/frontend/publicar_trabajo.cy.js:33:33)\n    at getRet (http://localhost:5173/__cypress/runner/cypress_runner.js:122806:20)\n    at tryCatcher (http://localhost:5173/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise.attempt.Promise.try (http://localhost:5173/__cypress/runner/cypress_runner.js:4285:29)\n    at Context.thenFn (http://localhost:5173/__cypress/runner/cypress_runner.js:122817:66)\n    at Context.then (http://localhost:5173/__cypress/runner/cypress_runner.js:123068:21)\n    at wrapped (http://localhost:5173/__cypress/runner/cypress_runner.js:146326:19)",
+                    "diff": null
+                  },
+                  "uuid": "fc9fe7be-f6e4-4c9c-a65e-785d46454c05",
+                  "parentUUID": "cbbec40a-42d3-4789-9b65-57fb28266291",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "El select de Categoría carga las categorías",
+                  "fullTitle": "Frontend E2E - Publicar un Trabajo (/crear-trabajo) Carga de /crear-trabajo El select de Categoría carga las categorías",
+                  "timedOut": null,
+                  "duration": 0,
+                  "state": "skipped",
+                  "speed": null,
+                  "pass": false,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.get(\"select\").first().should(\"be.visible\");\ncy.get(\"select\").first().find(\"option\").should(\"have.length.greaterThan\", 1);",
+                  "err": {},
+                  "uuid": "7c85f488-a1bf-4067-9792-bc2033985e6b",
+                  "parentUUID": "cbbec40a-42d3-4789-9b65-57fb28266291",
+                  "isHook": false,
+                  "skipped": true
+                },
+                {
+                  "title": "Existen todos los campos obligatorios",
+                  "fullTitle": "Frontend E2E - Publicar un Trabajo (/crear-trabajo) Carga de /crear-trabajo Existen todos los campos obligatorios",
+                  "timedOut": null,
+                  "duration": 0,
+                  "state": "skipped",
+                  "speed": null,
+                  "pass": false,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.get(\"input[type='text']\").first().should(\"be.visible\");\ncy.get(\"textarea\").first().should(\"be.visible\");\ncy.get(\"select\").should(\"have.length.at.least\", 2);\ncy.get(\"input[placeholder*='Bogotá'], input[placeholder*='Colombia']\").should(\"exist\");",
+                  "err": {},
+                  "uuid": "5c51aa95-c134-4852-ad5e-b023691de80a",
+                  "parentUUID": "cbbec40a-42d3-4789-9b65-57fb28266291",
+                  "isHook": false,
+                  "skipped": true
+                },
+                {
+                  "title": "Botón Publicar Trabajo visible",
+                  "fullTitle": "Frontend E2E - Publicar un Trabajo (/crear-trabajo) Carga de /crear-trabajo Botón Publicar Trabajo visible",
+                  "timedOut": null,
+                  "duration": 0,
+                  "state": "skipped",
+                  "speed": null,
+                  "pass": false,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.get(\"button[type='submit']\").should(\"be.visible\").and(\"contain.text\", \"Publicar Trabajo\");",
+                  "err": {},
+                  "uuid": "c6c27af4-ec27-4c55-af7c-46d96ed0c9a4",
+                  "parentUUID": "cbbec40a-42d3-4789-9b65-57fb28266291",
+                  "isHook": false,
+                  "skipped": true
+                },
+                {
+                  "title": "Botón Cancelar visible",
+                  "fullTitle": "Frontend E2E - Publicar un Trabajo (/crear-trabajo) Carga de /crear-trabajo Botón Cancelar visible",
+                  "timedOut": null,
+                  "duration": 0,
+                  "state": "skipped",
+                  "speed": null,
+                  "pass": false,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.contains(\"button\", \"Cancelar\").should(\"be.visible\");",
+                  "err": {},
+                  "uuid": "0e5535b4-e8c2-4e5d-a14e-2bd20aaeb92e",
+                  "parentUUID": "cbbec40a-42d3-4789-9b65-57fb28266291",
+                  "isHook": false,
+                  "skipped": true
+                }
+              ],
+              "suites": [],
+              "passes": [],
+              "failures": [
+                "fc9fe7be-f6e4-4c9c-a65e-785d46454c05"
+              ],
+              "pending": [],
+              "skipped": [
+                "7c85f488-a1bf-4067-9792-bc2033985e6b",
+                "5c51aa95-c134-4852-ad5e-b023691de80a",
+                "c6c27af4-ec27-4c55-af7c-46d96ed0c9a4",
+                "0e5535b4-e8c2-4e5d-a14e-2bd20aaeb92e"
+              ],
+              "duration": 14056,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "d3fa929a-fc31-409c-8c0f-193c278fd7fb",
+              "title": "Validación del formulario",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "No permite enviar formulario vacío",
+                  "fullTitle": "Frontend E2E - Publicar un Trabajo (/crear-trabajo) Validación del formulario No permite enviar formulario vacío",
+                  "timedOut": null,
+                  "duration": 0,
+                  "state": "skipped",
+                  "speed": null,
+                  "pass": false,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.get(\"button[type='submit']\").click();\ncy.url().should(\"include\", \"/crear-trabajo\");",
+                  "err": {},
+                  "uuid": "beb5f846-221c-493e-90df-9e7a744416ef",
+                  "parentUUID": null,
+                  "isHook": false,
+                  "skipped": true
+                },
+                {
+                  "title": "Cancelar redirige a /servicios",
+                  "fullTitle": "Frontend E2E - Publicar un Trabajo (/crear-trabajo) Validación del formulario Cancelar redirige a /servicios",
+                  "timedOut": null,
+                  "duration": 0,
+                  "state": "skipped",
+                  "speed": null,
+                  "pass": false,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.contains(\"button\", \"Cancelar\").click();\ncy.url({\n  timeout: 8000\n}).should(\"include\", \"/servicios\");",
+                  "err": {},
+                  "uuid": "f25e5240-2cdf-4dcb-892b-6a1e4ee1ef82",
+                  "parentUUID": null,
+                  "isHook": false,
+                  "skipped": true
+                }
+              ],
+              "suites": [],
+              "passes": [],
+              "failures": [],
+              "pending": [],
+              "skipped": [
+                "beb5f846-221c-493e-90df-9e7a744416ef",
+                "f25e5240-2cdf-4dcb-892b-6a1e4ee1ef82"
+              ],
+              "duration": 0,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "ab712c42-d76a-4807-9d2f-b9bee5b15cd5",
+              "title": "Campo condicional según tipo de pago",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "Trueque oculta monto",
+                  "fullTitle": "Frontend E2E - Publicar un Trabajo (/crear-trabajo) Campo condicional según tipo de pago Trueque oculta monto",
+                  "timedOut": null,
+                  "duration": 0,
+                  "state": "skipped",
+                  "speed": null,
+                  "pass": false,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.get(\"select\").eq(1).select(\"trueque\");\ncy.get(\"input[type='number']\").should(\"not.exist\");\ncy.get(\"textarea\").should(\"have.length.at.least\", 2);",
+                  "err": {},
+                  "uuid": "c21e767a-e17b-46f4-b730-839b7807029d",
+                  "parentUUID": null,
+                  "isHook": false,
+                  "skipped": true
+                },
+                {
+                  "title": "Dinero muestra monto",
+                  "fullTitle": "Frontend E2E - Publicar un Trabajo (/crear-trabajo) Campo condicional según tipo de pago Dinero muestra monto",
+                  "timedOut": null,
+                  "duration": 0,
+                  "state": "skipped",
+                  "speed": null,
+                  "pass": false,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.get(\"select\").eq(1).select(\"dinero\");\ncy.get(\"input[type='number']\").should(\"be.visible\");",
+                  "err": {},
+                  "uuid": "13223d54-9244-4423-9829-eea3fe7f3dc3",
+                  "parentUUID": null,
+                  "isHook": false,
+                  "skipped": true
+                }
+              ],
+              "suites": [],
+              "passes": [],
+              "failures": [],
+              "pending": [],
+              "skipped": [
+                "c21e767a-e17b-46f4-b730-839b7807029d",
+                "13223d54-9244-4423-9829-eea3fe7f3dc3"
+              ],
+              "duration": 0,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "55307992-2524-4f57-972c-9c3df0697555",
+              "title": "Flujo completo - Publicar trabajo",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "Completa formulario y publica trabajo",
+                  "fullTitle": "Frontend E2E - Publicar un Trabajo (/crear-trabajo) Flujo completo - Publicar trabajo Completa formulario y publica trabajo",
+                  "timedOut": null,
+                  "duration": 0,
+                  "state": "skipped",
+                  "speed": null,
+                  "pass": false,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "// seleccionar categoria\ncy.get(\"select\").first().find(\"option\").then($options => {\n  var _$options$toArray$fin;\n  const primerValor = (_$options$toArray$fin = $options.toArray().find(opt => opt.value !== \"\")) === null || _$options$toArray$fin === void 0 ? void 0 : _$options$toArray$fin.value;\n  if (primerValor) {\n    cy.get(\"select\").first().select(primerValor);\n  }\n});\n// titulo\ncy.get(\"input[type='text']\").first().clear().type(\"Prueba Cypress - Electricista\");\n// descripcion\ncy.get(\"textarea\").first().clear().type(\"Trabajo publicado automáticamente con Cypress\");\n// tipo pago\ncy.get(\"select\").eq(1).select(\"dinero\");\n// monto\ncy.get(\"input[type='number']\").first().clear().type(\"250000\");\n// ubicacion\ncy.get(\"input[placeholder*='Bogotá'], input[placeholder*='Colombia']\").first().clear().type(\"Bogotá, Colombia\");\n// interceptar alerta\ncy.on(\"window:alert\", texto => {\n  expect(texto).to.include(\"creado exitosamente\");\n});\n// enviar\ncy.get(\"button[type='submit']\").click();\n// redireccion a detalles\ncy.url({\n  timeout: 15000\n}).should(\"include\", \"/detalles/\");",
+                  "err": {},
+                  "uuid": "fcb5a777-65a7-4ee0-ac81-50acebdfb420",
+                  "parentUUID": null,
+                  "isHook": false,
+                  "skipped": true
+                }
+              ],
+              "suites": [],
+              "passes": [],
+              "failures": [],
+              "pending": [],
+              "skipped": [
+                "fcb5a777-65a7-4ee0-ac81-50acebdfb420"
+              ],
+              "duration": 0,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            }
+          ],
+          "passes": [],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 0,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

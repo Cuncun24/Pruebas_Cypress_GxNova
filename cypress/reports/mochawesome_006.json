@@ -1,0 +1,355 @@
+{
+  "stats": {
+    "suites": 5,
+    "tests": 10,
+    "passes": 10,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-03-09T13:06:33.633Z",
+    "end": "2026-03-09T13:06:36.698Z",
+    "duration": 3065,
+    "testsRegistered": 10,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "9b9268d6-47c0-4643-ae3d-57d8fbb0393f",
+      "title": "",
+      "fullFile": "cypress\\e2e\\backend\\auth.cy.js",
+      "file": "cypress\\e2e\\backend\\auth.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "c8453ad6-778b-4167-b24c-65678724792b",
+          "title": "Backend - Autenticación",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [],
+          "suites": [
+            {
+              "uuid": "03e706d8-303f-4bbb-aba9-6913f9d1a643",
+              "title": "POST /api/auth/login",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "Login exitoso con credenciales válidas (Trabajador)",
+                  "fullTitle": "Backend - Autenticación POST /api/auth/login Login exitoso con credenciales válidas (Trabajador)",
+                  "timedOut": null,
+                  "duration": 1108,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"POST\",\n  url: `${API_URL}/api/auth/login`,\n  body: {\n    correo: usuarios.trabajador.email,\n    password: usuarios.trabajador.password\n  }\n}).then(response => {\n  expect(response.status).to.eq(200);\n  expect(response.body).to.have.property(\"token\");\n  expect(response.body.token).to.be.a(\"string\").and.not.be.empty;\n  expect(response.body).to.have.property(\"usuario\");\n  expect(response.body.usuario).to.have.property(\"correo\", usuarios.trabajador.email);\n});",
+                  "err": {},
+                  "uuid": "85b7ae50-e3f6-4156-9e79-0cb69f8726c0",
+                  "parentUUID": "03e706d8-303f-4bbb-aba9-6913f9d1a643",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": " Login exitoso con credenciales válidas (Empleador)",
+                  "fullTitle": "Backend - Autenticación POST /api/auth/login  Login exitoso con credenciales válidas (Empleador)",
+                  "timedOut": null,
+                  "duration": 309,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"POST\",\n  url: `${API_URL}/api/auth/login`,\n  body: {\n    correo: usuarios.empleador.email,\n    password: usuarios.empleador.password\n  }\n}).then(response => {\n  expect(response.status).to.eq(200);\n  expect(response.body).to.have.property(\"token\");\n  expect(response.body.token).to.be.a(\"string\").and.not.be.empty;\n  expect(response.body).to.have.property(\"usuario\");\n  expect(response.body.usuario).to.have.property(\"correo\", usuarios.empleador.email);\n});",
+                  "err": {},
+                  "uuid": "487d192c-bad8-42d6-99f2-ea20631bf2f7",
+                  "parentUUID": "03e706d8-303f-4bbb-aba9-6913f9d1a643",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": " Login fallido con contraseña incorrecta",
+                  "fullTitle": "Backend - Autenticación POST /api/auth/login  Login fallido con contraseña incorrecta",
+                  "timedOut": null,
+                  "duration": 242,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"POST\",\n  url: `${API_URL}/api/auth/login`,\n  body: {\n    correo: usuarios.trabajador.email,\n    password: \"contraseña_incorrecta_xyz\"\n  },\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.be.oneOf([400, 401]);\n});",
+                  "err": {},
+                  "uuid": "ca3927b6-305a-4085-bde7-7f3cc54e7483",
+                  "parentUUID": "03e706d8-303f-4bbb-aba9-6913f9d1a643",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": " Login fallido con correo inexistente",
+                  "fullTitle": "Backend - Autenticación POST /api/auth/login  Login fallido con correo inexistente",
+                  "timedOut": null,
+                  "duration": 135,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"POST\",\n  url: `${API_URL}/api/auth/login`,\n  body: {\n    correo: usuarios.credenciales_invalidas.email,\n    password: usuarios.credenciales_invalidas.password\n  },\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.be.oneOf([400, 401]);\n});",
+                  "err": {},
+                  "uuid": "e12d23cd-94a5-4b24-a037-eb1121c183ed",
+                  "parentUUID": "03e706d8-303f-4bbb-aba9-6913f9d1a643",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": " Login fallido sin cuerpo (campos vacíos)",
+                  "fullTitle": "Backend - Autenticación POST /api/auth/login  Login fallido sin cuerpo (campos vacíos)",
+                  "timedOut": null,
+                  "duration": 61,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"POST\",\n  url: `${API_URL}/api/auth/login`,\n  body: {\n    correo: \"\",\n    password: \"\"\n  },\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.be.oneOf([400, 401, 422]);\n});",
+                  "err": {},
+                  "uuid": "61e97a4a-20ec-40eb-ac0b-1d79f320f273",
+                  "parentUUID": "03e706d8-303f-4bbb-aba9-6913f9d1a643",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "85b7ae50-e3f6-4156-9e79-0cb69f8726c0",
+                "487d192c-bad8-42d6-99f2-ea20631bf2f7",
+                "ca3927b6-305a-4085-bde7-7f3cc54e7483",
+                "e12d23cd-94a5-4b24-a037-eb1121c183ed",
+                "61e97a4a-20ec-40eb-ac0b-1d79f320f273"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 1855,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "433291a8-9680-4cfc-8eb4-1111b071208c",
+              "title": "Acceso a ruta protegida sin token",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": " GET /api/usuarios/perfil sin token → 401 o 403",
+                  "fullTitle": "Backend - Autenticación Acceso a ruta protegida sin token  GET /api/usuarios/perfil sin token → 401 o 403",
+                  "timedOut": null,
+                  "duration": 68,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/usuarios/perfil`,\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.be.oneOf([401, 403]);\n});",
+                  "err": {},
+                  "uuid": "5154ba57-b26a-445d-80ca-e4d34fba413d",
+                  "parentUUID": "433291a8-9680-4cfc-8eb4-1111b071208c",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": " GET /api/postulaciones sin token → 401 o 403",
+                  "fullTitle": "Backend - Autenticación Acceso a ruta protegida sin token  GET /api/postulaciones sin token → 401 o 403",
+                  "timedOut": null,
+                  "duration": 59,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/postulaciones`,\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.be.oneOf([401, 403]);\n});",
+                  "err": {},
+                  "uuid": "1746c456-84b6-4822-b33f-a6f4aa07d0f2",
+                  "parentUUID": "433291a8-9680-4cfc-8eb4-1111b071208c",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "5154ba57-b26a-445d-80ca-e4d34fba413d",
+                "1746c456-84b6-4822-b33f-a6f4aa07d0f2"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 127,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "74c409e6-f1f7-47b6-be5b-e1d653f3695a",
+              "title": "POST /api/auth/logout",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": " Logout exitoso",
+                  "fullTitle": "Backend - Autenticación POST /api/auth/logout  Logout exitoso",
+                  "timedOut": null,
+                  "duration": 405,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "// Login previo para obtener token\ncy.request({\n  method: \"POST\",\n  url: `${API_URL}/api/auth/login`,\n  body: {\n    correo: usuarios.trabajador.email,\n    password: usuarios.trabajador.password\n  }\n}).then(loginResponse => {\n  const token = loginResponse.body.token;\n  cy.request({\n    method: \"POST\",\n    url: `${API_URL}/api/auth/logout`,\n    headers: {\n      Authorization: `Bearer ${token}`\n    }\n  }).then(response => {\n    expect(response.status).to.be.oneOf([200, 204]);\n  });\n});",
+                  "err": {},
+                  "uuid": "1e42699e-b1ea-484e-8150-e8b3a70b95a6",
+                  "parentUUID": "74c409e6-f1f7-47b6-be5b-e1d653f3695a",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "1e42699e-b1ea-484e-8150-e8b3a70b95a6"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 405,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "1d016097-69fc-49b8-b464-7229dcaaccfd",
+              "title": "Salud del servidor",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": " GET / → El servidor responde correctamente",
+                  "fullTitle": "Backend - Autenticación Salud del servidor  GET / → El servidor responde correctamente",
+                  "timedOut": null,
+                  "duration": 88,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"GET\",\n  url: `${API_URL}/`\n}).then(response => {\n  expect(response.status).to.eq(200);\n  expect(response.body).to.have.property(\"message\");\n});",
+                  "err": {},
+                  "uuid": "d491c7a0-991d-4049-9641-b1a06a165ca2",
+                  "parentUUID": "1d016097-69fc-49b8-b464-7229dcaaccfd",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": " Ruta inexistente → 404",
+                  "fullTitle": "Backend - Autenticación Salud del servidor  Ruta inexistente → 404",
+                  "timedOut": null,
+                  "duration": 108,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/ruta-que-no-existe`,\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.eq(404);\n});",
+                  "err": {},
+                  "uuid": "7195c38d-bc2f-4849-80da-c4627b2c6073",
+                  "parentUUID": "1d016097-69fc-49b8-b464-7229dcaaccfd",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "d491c7a0-991d-4049-9641-b1a06a165ca2",
+                "7195c38d-bc2f-4849-80da-c4627b2c6073"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 196,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            }
+          ],
+          "passes": [],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 0,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

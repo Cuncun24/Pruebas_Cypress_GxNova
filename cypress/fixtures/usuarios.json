@@ -14,7 +14,7 @@
     "admin": {
         "nombre": "Admin Test",
         "email": "admin@gxnova.com",
-        "password": "123456",
+        "password": "password123",
         "rol": "Administrador"
     },
     "credenciales_invalidas": {

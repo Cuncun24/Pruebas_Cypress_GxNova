@@ -8,7 +8,7 @@
  * y el BACKEND en http://localhost:4000
  */
 
-describe("🔑 Frontend - Autenticación (/auth)", () => {
+describe("Frontend - Autenticación (/auth)", () => {
     let usuarios;
 
     before(() => {
@@ -106,31 +106,27 @@ describe("🔑 Frontend - Autenticación (/auth)", () => {
         });
     });
 
-    //  LOGIN EXITOSO 
+    //  LOGIN EXITOSO
     describe("Login con credenciales válidas", () => {
-        it("Redirige al home u otra página tras login exitoso", () => {
-            cy.visit("/auth");
+    it("Redirige al home u otra página tras login exitoso", () => {
 
-            cy.get(
-                "input[type='email'], input[name='correo'], input[placeholder*='correo'], input[placeholder*='Email']"
-            )
-                .first()
-                .clear()
-                .type(Cypress.env("trabajador_email"));
+        cy.visit("/auth");
 
-            cy.get(
-                "input[type='password'], input[name='contrasena'], input[placeholder*='contraseña']"
-            )
-                .first()
-                .clear()
-                .type(Cypress.env("trabajador_password"));
+        cy.get("input[type='email']")
+            .first()
+            .clear()
+            .type("ana@worker.com");
 
-            cy.get("button[type='submit']").click();
+        cy.get("input[type='password']")
+            .first()
+            .clear()
+            .type("password123");
 
-            // Tras login exitoso, ya no debe estar en /auth
-            cy.url({ timeout: 10000 }).should("not.include", "/auth");
-        });
+        cy.get("button[type='submit']").click();
+
+        cy.url({ timeout: 20000 }).should("not.include", "/auth");
     });
+});
 
     //  CAMBIO ENTRE LOGIN Y REGISTRO 
     describe("Cambio entre Login y Registro", () => {

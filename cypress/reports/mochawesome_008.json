@@ -1,0 +1,336 @@
+{
+  "stats": {
+    "suites": 5,
+    "tests": 9,
+    "passes": 9,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-03-09T13:06:54.758Z",
+    "end": "2026-03-09T13:06:55.685Z",
+    "duration": 927,
+    "testsRegistered": 9,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "d042122b-79ce-468e-a6d0-fb76fbcd25aa",
+      "title": "",
+      "fullFile": "cypress\\e2e\\backend\\postulaciones.cy.js",
+      "file": "cypress\\e2e\\backend\\postulaciones.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "ba342ac1-af16-4b06-b41a-c34ebba412af",
+          "title": "📋 Backend - Postulaciones",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [],
+          "suites": [
+            {
+              "uuid": "8e00d960-a199-4c44-867d-70c06e6faaca",
+              "title": "GET /api/postulaciones",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": " Trabajador autenticado puede obtener sus postulaciones",
+                  "fullTitle": "📋 Backend - Postulaciones GET /api/postulaciones  Trabajador autenticado puede obtener sus postulaciones",
+                  "timedOut": null,
+                  "duration": 110,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "if (!tokenTrabajador) {\n  cy.log(\"⚠️ Sin token de trabajador, saltando prueba\");\n  return;\n}\ncy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/postulaciones`,\n  headers: {\n    Authorization: `Bearer ${tokenTrabajador}`\n  }\n}).then(response => {\n  expect(response.status).to.eq(200);\n  const data = response.body;\n  const postulaciones = Array.isArray(data) ? data : data.postulaciones || data.data || data;\n  expect(postulaciones).to.be.an(\"array\");\n});",
+                  "err": {},
+                  "uuid": "54d1026d-a82b-4086-828a-5639538d5ece",
+                  "parentUUID": "8e00d960-a199-4c44-867d-70c06e6faaca",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": " Empleador autenticado puede ver postulaciones",
+                  "fullTitle": "📋 Backend - Postulaciones GET /api/postulaciones  Empleador autenticado puede ver postulaciones",
+                  "timedOut": null,
+                  "duration": 26,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "if (!tokenEmpleador) {\n  cy.log(\"⚠️ Sin token de empleador, saltando prueba\");\n  return;\n}\ncy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/postulaciones`,\n  headers: {\n    Authorization: `Bearer ${tokenEmpleador}`\n  }\n}).then(response => {\n  expect(response.status).to.eq(200);\n});",
+                  "err": {},
+                  "uuid": "646b1f5f-0caa-4903-97e6-cca60eb44662",
+                  "parentUUID": "8e00d960-a199-4c44-867d-70c06e6faaca",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": " Sin token → 401 o 403",
+                  "fullTitle": "📋 Backend - Postulaciones GET /api/postulaciones  Sin token → 401 o 403",
+                  "timedOut": null,
+                  "duration": 61,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/postulaciones`,\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.be.oneOf([401, 403]);\n});",
+                  "err": {},
+                  "uuid": "a4ea20b6-d05e-4867-9d84-5b08d3125f40",
+                  "parentUUID": "8e00d960-a199-4c44-867d-70c06e6faaca",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "54d1026d-a82b-4086-828a-5639538d5ece",
+                "646b1f5f-0caa-4903-97e6-cca60eb44662",
+                "a4ea20b6-d05e-4867-9d84-5b08d3125f40"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 197,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "ade606df-7ceb-46d6-9ea3-6c202df3c8dd",
+              "title": "GET /api/postulaciones/:id",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": " Obtener postulación existente con token",
+                  "fullTitle": "📋 Backend - Postulaciones GET /api/postulaciones/:id  Obtener postulación existente con token",
+                  "timedOut": null,
+                  "duration": 32,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "if (!tokenTrabajador) return;\ncy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/postulaciones`,\n  headers: {\n    Authorization: `Bearer ${tokenTrabajador}`\n  }\n}).then(listRes => {\n  const data = listRes.body;\n  const postulaciones = Array.isArray(data) ? data : data.postulaciones || [];\n  if (postulaciones.length === 0) {\n    cy.log(\"⚠️ No hay postulaciones para probar por ID\");\n    return;\n  }\n  const id = postulaciones[0].id || postulaciones[0].id_postulacion;\n  cy.request({\n    method: \"GET\",\n    url: `${API_URL}/api/postulaciones/${id}`,\n    headers: {\n      Authorization: `Bearer ${tokenTrabajador}`\n    }\n  }).then(response => {\n    expect(response.status).to.eq(200);\n  });\n});",
+                  "err": {},
+                  "uuid": "b8905128-d234-42e5-8fb8-715a384df210",
+                  "parentUUID": "ade606df-7ceb-46d6-9ea3-6c202df3c8dd",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": " ID inexistente → 404",
+                  "fullTitle": "📋 Backend - Postulaciones GET /api/postulaciones/:id  ID inexistente → 404",
+                  "timedOut": null,
+                  "duration": 38,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "if (!tokenTrabajador) return;\ncy.request({\n  method: \"GET\",\n  url: `${API_URL}/api/postulaciones/9999999`,\n  headers: {\n    Authorization: `Bearer ${tokenTrabajador}`\n  },\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.eq(404);\n});",
+                  "err": {},
+                  "uuid": "f4fd4613-b041-4136-920b-d8bced9ded20",
+                  "parentUUID": "ade606df-7ceb-46d6-9ea3-6c202df3c8dd",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "b8905128-d234-42e5-8fb8-715a384df210",
+                "f4fd4613-b041-4136-920b-d8bced9ded20"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 70,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "995fe013-5992-45a9-9db4-10d5bbac7b48",
+              "title": "PATCH /api/postulaciones/:id/aceptar y /rechazar",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": " Sin token → no puede aceptar postulación",
+                  "fullTitle": "📋 Backend - Postulaciones PATCH /api/postulaciones/:id/aceptar y /rechazar  Sin token → no puede aceptar postulación",
+                  "timedOut": null,
+                  "duration": 60,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"PATCH\",\n  url: `${API_URL}/api/postulaciones/1/aceptar`,\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.be.oneOf([401, 403]);\n});",
+                  "err": {},
+                  "uuid": "f953288c-b763-42fc-b311-b32d16e64fc4",
+                  "parentUUID": "995fe013-5992-45a9-9db4-10d5bbac7b48",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "Sin token → no puede rechazar postulación",
+                  "fullTitle": "📋 Backend - Postulaciones PATCH /api/postulaciones/:id/aceptar y /rechazar Sin token → no puede rechazar postulación",
+                  "timedOut": null,
+                  "duration": 66,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"PATCH\",\n  url: `${API_URL}/api/postulaciones/1/rechazar`,\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.be.oneOf([401, 403]);\n});",
+                  "err": {},
+                  "uuid": "27a45b20-d150-4bc3-ab7b-471485b1a830",
+                  "parentUUID": "995fe013-5992-45a9-9db4-10d5bbac7b48",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "f953288c-b763-42fc-b311-b32d16e64fc4",
+                "27a45b20-d150-4bc3-ab7b-471485b1a830"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 126,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            },
+            {
+              "uuid": "e7843415-aa92-44dd-b75e-3063f100e61c",
+              "title": "POST /api/postulaciones",
+              "fullFile": "",
+              "file": "",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": " Sin token → no puede crear postulación",
+                  "fullTitle": "📋 Backend - Postulaciones POST /api/postulaciones  Sin token → no puede crear postulación",
+                  "timedOut": null,
+                  "duration": 87,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "cy.request({\n  method: \"POST\",\n  url: `${API_URL}/api/postulaciones`,\n  body: {\n    id_trabajo: 1\n  },\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.be.oneOf([401, 403]);\n});",
+                  "err": {},
+                  "uuid": "703fcc36-016e-47ce-9dfe-dc98ab87e29f",
+                  "parentUUID": "e7843415-aa92-44dd-b75e-3063f100e61c",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": " Empleador NO puede crear postulación (rol incorrecto)",
+                  "fullTitle": "📋 Backend - Postulaciones POST /api/postulaciones  Empleador NO puede crear postulación (rol incorrecto)",
+                  "timedOut": null,
+                  "duration": 50,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "if (!tokenEmpleador) return;\ncy.request({\n  method: \"POST\",\n  url: `${API_URL}/api/postulaciones`,\n  headers: {\n    Authorization: `Bearer ${tokenEmpleador}`\n  },\n  body: {\n    id_trabajo: 1\n  },\n  failOnStatusCode: false\n}).then(response => {\n  expect(response.status).to.be.oneOf([401, 403]);\n});",
+                  "err": {},
+                  "uuid": "cfae80c4-8f6d-460d-bc1b-8f1bae93db44",
+                  "parentUUID": "e7843415-aa92-44dd-b75e-3063f100e61c",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "703fcc36-016e-47ce-9dfe-dc98ab87e29f",
+                "cfae80c4-8f6d-460d-bc1b-8f1bae93db44"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 137,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 2000
+            }
+          ],
+          "passes": [],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 0,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}
