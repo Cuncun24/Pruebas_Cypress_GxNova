@@ -1,15 +1,15 @@
 {
     "trabajador": {
         "nombre": "Trabajador Test",
-        "email": "ana@worker.com",
+        "email": "luis@worker.com",
         "password": "password123",
         "rol": "Trabajador"
     },
     "empleador": {
-        "nombre": "Empleador Test",
+        "nombre": "Ana Empleadora",
         "email": "ana@worker.com",
         "password": "password123",
-        "rol": "Empleador"
+        "rol": "Empleadora"
     },
     "admin": {
         "nombre": "Admin Test",

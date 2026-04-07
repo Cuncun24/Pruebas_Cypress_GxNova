@@ -8,7 +8,7 @@
  * y el BACKEND en http://localhost:4000
  */
 
-describe("🔍 Frontend - Servicios / Trabajos (/servicios)", () => {
+describe(" Frontend - Servicios / Trabajos (/servicios)", () => {
     beforeEach(() => {
         cy.visit("/servicios");
     });
